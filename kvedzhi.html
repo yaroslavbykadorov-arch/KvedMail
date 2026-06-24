@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg-color: #0f111a;
+      --card-bg: #1a1d2e;
+      --border-color: #2e3456;
+      --main-gradient: linear-gradient(135deg, #00ffcc 0%, #00b3ff 100%);
+      --text-color: #ffffff;
+      --glow-color: rgba(0, 255, 204, 0.25);
+      --hint-color: #75d9cc;
+    }
+
+    body {
+      width: 340px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      box-sizing: border-box;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .title {
+      margin: 0 0 4px 0;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.5px;
+      background: var(--main-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 0 0 16px 0;
+      font-size: 11px;
+      text-align: center;
+      color: #5f6685;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Навигация по вкладкам */
+    .tabs-nav {
+      display: flex;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 20px;
+    }
+
+    .tab-link {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5f6685;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-link.active {
+      background: var(--main-gradient);
+      color: #0f111a;
+    }
+
+    /* Контейнеры для содержимого вкладок */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .theme-picker {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .theme-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .theme-btn:hover { transform: scale(1.2); }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #a6adbb;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .status-box {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-sizing: border-box;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    button#applyBtn {
+      width: 100%;
+      padding: 14px;
+      background: var(--main-gradient);
+      color: #0f111a;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px var(--glow-color);
+    }
+
+    button#applyBtn:active { transform: scale(0.97); }
+
+    .hint {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--hint-color, #a6adbb);
+      text-align: center;
+      line-height: 1.5;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    /* Стили для будущей PRO-вкладки */
+    .pro-placeholder {
+      text-align: center;
+      padding: 30px 10px;
+      background: rgba(255, 78, 80, 0.05);
+      border: 1px dashed #ff4e50;
+      border-radius: 8px;
+    }
+
+    .pro-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ff4e50;
+      margin-bottom: 8px;
+    }
+
+    .pro-desc {
+      font-size: 12px;
+      color: #a6adbb;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="title">KvedMail</div>
+  <div class="subtitle">Локальное ядро 1.1</div>
+
+  <!-- Кнопки переключения вкладок -->
+  <div class="tabs-nav">
+    <div class="tab-link active" id="tabDefaultBtn">Default</div>
+    <div class="tab-link" id="tabProBtn">AI PRO</div>
+  </div>
+  
+  <!-- ВКЛАДКА 1: ДЕФОЛТНЫЙ (ТЕКУЩИЙ) ФУНКЦИОНАЛ -->
+  <div class="tab-content active" id="contentDefault">
+    <label style="text-align:center;">Стиль интерфейса:</label>
+    <div class="theme-picker">
+      <div class="theme-btn" id="themeCyan" style="background: #00ffcc;" title="Неон"></div>
+      <div class="theme-btn" id="themeSunset" style="background: #ff4e50;" title="Закат"></div>
+      <div class="theme-btn" id="themeLime" style="background: #a8ff78;" title="Лайм"></div>
+      <div class="theme-btn" id="themePurple" style="background: #b650ff;" title="Пурпур"></div>
+    </div>
+
+    <label>Выберите желаемый тон:</label>
+    <select id="toneSelect">
+      <option value="friendly">На «Ты» (Неформальный стиль)</option>
+      <option value="official">На «Вы» (Официально-деловой стиль)</option>
+    </select>
+
+    <div class="status-box" id="statusBox" style="color: #a6adbb;">ℹ️ Выделите текст для анализа</div>
+    
+    <button id="applyBtn">Адаптировать текст</button>
+    
+    <div class="hint">Выделите любой текст мышкой на странице и нажмите кнопку выше</div>
+  </div>
+
+  <!-- ВКЛАДКА 2: ИНТЕРФЕЙС БУДУЩЕЙ PRO-ВЕРСИИ -->
+  <div class="tab-content" id="contentPro">
+    <div class="pro-placeholder">
+      <div class="pro-title">🚀 Режим KvedMail PRO</div>
+      <div class="pro-desc">
+        В разработке: Подключение искусственного интеллекта (ИИ) для умного анализа всего текста писем.
+      </div>
+    </div>
+  </div>
+  
+  <script src="kvedzhi.js"></script>
+
+</body>
+</html>

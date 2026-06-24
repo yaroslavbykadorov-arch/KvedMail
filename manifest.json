@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "KvedMail",
+  "version": "1.0",
+  "description": "Интеллектуальное расширение для адаптации тональности и стиля email-переписки под предпочтения пользователя.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "kvedzhi.html"
+  }
+}
